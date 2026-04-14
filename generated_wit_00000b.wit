@@ -1,0 +1,17 @@
+package mydefined:package3hl16smu1p;
+
+interface itf1-fileconsumer {
+    use itf0-tmmdqdfhit.{file, group};
+
+    transfer: func(f: own<file>) -> own<file>;
+    transfer-two: func(a: own<file>, b: own<file>) -> tuple<own<file>, own<file>>;
+    group-roundtrip: func(g: own<group>, seed: own<file>) -> tuple<own<group>, own<file>>;
+    cascade-own: func(a: own<file>, b: own<file>, c: own<file>, d: own<file>) -> own<file>;
+}
+
+world world1-consumer {
+    import itf0-tmmdqdfhit;
+    export itf1-fileconsumer;
+    include wasi:cli/imports@0.2.0;
+    export wasi:cli/run@0.2.0;
+}
